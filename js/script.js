@@ -518,12 +518,12 @@ const askUsamaInput = document.getElementById('ask-usama-input');
 const askUsamaMessages = document.getElementById('ask-usama-messages');
 const askUsamaSuggestions = document.getElementById('ask-usama-suggestions');
 
-const askUsamaFallback = "I can answer about Usama's projects, skills, education, awards, experience, languages, and contact.";
+const askUsamaFallback = "I can answer about Usama's projects, skills, education, awards, experience, languages, and contact. Try asking: \"What is your GPA?\" You can also email mirzausamaikram@gmail.com.";
 
 const askUsamaAnswers = [
     {
-        keywords: ['what does usama do', 'who is usama', 'about usama', 'target role', 'software engineer'],
-        answer: 'Usama Ikram is a Junior Software Engineer who builds Python and Java applications, AI-integrated web products, full-stack systems, and practical user-focused projects.'
+        keywords: ['who', 'about', 'yourself', 'introduce', 'hello', 'hi', 'tell me'],
+        answer: 'I am Usama Ikram, a Junior Software Engineer in Hong Kong. I graduated from HKIIT with a Higher Diploma in Software Engineering (Credit) in June 2026, with a GPA of 3.30. I build small real projects with Python, FastAPI, Java, and JavaScript, and I was a team member on GoodClass.AI in the JPMorgan Career LaunchPad, Summer 2025.'
     },
     {
         keywords: ['code', 'coding', 'programming language', 'languages does usama code', 'python', 'java'],
@@ -562,8 +562,12 @@ const askUsamaAnswers = [
         answer: 'Usama has software experience through JPMorgan Career Launchpad and the VTC STEAM Program. He also has event operations experience from leading teams during international sporting events.'
     },
     {
-        keywords: ['education', 'study', 'degree', 'school', 'hkiit'],
-        answer: 'Usama is studying a Higher Diploma in Software Engineering at HKIIT in Hong Kong, with a 3.30 GPA. He also completed an Associate Bachelor\'s Degree in Arts at Punjab University.'
+        keywords: ['education', 'study', 'studied', 'diploma', 'hkiit', 'college', 'university', 'degree'],
+        answer: 'I completed a Higher Diploma in Software Engineering (Credit) at HKIIT, Hong Kong, from September 2024 to June 2026, with a cumulative GPA of 3.30. My strongest modules included Operating Systems (A), Artificial Intelligence and Machine Learning (A), and Software Project Management (A).'
+    },
+    {
+        keywords: ['gpa', 'grade', 'grades', 'marks', 'transcript'],
+        answer: 'My cumulative GPA is 3.30 for my Higher Diploma in Software Engineering (Credit) at HKIIT, awarded in June 2026.'
     },
     {
         keywords: ['contact', 'email', 'linkedin', 'github', 'hire', 'available', 'reach'],
@@ -575,7 +579,22 @@ const normalizeAskUsamaText = (text) => text.toLowerCase().replace(/[^\w\s]/g, '
 
 const findAskUsamaAnswer = (question) => {
     const normalized = normalizeAskUsamaText(question);
-    const match = askUsamaAnswers.find((item) => item.keywords.some((keyword) => normalized.includes(normalizeAskUsamaText(keyword))));
+    let bestMatch = null;
+    let bestScore = 0;
+
+    askUsamaAnswers.forEach((item) => {
+        const score = item.keywords.reduce((total, keyword) => {
+            const normalizedKeyword = normalizeAskUsamaText(keyword);
+            return total + (normalized === normalizedKeyword || normalized.includes(normalizedKeyword) ? 1 : 0);
+        }, 0);
+
+        if (score > bestScore) {
+            bestMatch = item;
+            bestScore = score;
+        }
+    });
+
+    const match = bestScore > 0 ? bestMatch : null;
     return match ? match.answer : askUsamaFallback;
 };
 
