@@ -519,7 +519,8 @@ const askUsamaMessages = document.getElementById('ask-usama-messages');
 const askUsamaSuggestions = document.getElementById('ask-usama-suggestions');
 
 const askUsamaFallbacks = [
-    "I do not have a fixed answer for that yet. Please email me at mirzausamaikram@gmail.com"
+    "I do not have a fixed answer for that yet. Please email me at mirzausamaikram@gmail.com",
+    "Try one of the suggested questions below — they all work."
 ];
 let askUsamaFallbackIndex = 0;
 
