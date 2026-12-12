@@ -247,7 +247,7 @@ const featuredProjectsData = {
         title: 'MicroClimate HK - Hyperlocal Weather Web App',
         image: 'images/microclimate-hk.png',
         description: 'MicroClimate HK delivers hyperlocal forecasts with 3D map overlays and geospatial insights. It includes forecast comparisons, weather alerts, and interactive visual layers backed by a high-performance backend architecture.',
-        tech: ['SvelteKit 2', 'TypeScript', 'Vite 5', 'Deck.gl', 'FastAPI', 'TimescaleDB', 'Redis', 'Docker'],
+        tech: ['SvelteKit 2', 'TypeScript', 'Vite 5', 'Deck.gl', 'FastAPI', 'Docker'],
         github: 'https://github.com/mirzausamaikram/microclimate-hk',
         demo: ''
     },
