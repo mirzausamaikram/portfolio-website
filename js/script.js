@@ -518,12 +518,60 @@ const askUsamaInput = document.getElementById('ask-usama-input');
 const askUsamaMessages = document.getElementById('ask-usama-messages');
 const askUsamaSuggestions = document.getElementById('ask-usama-suggestions');
 
-const askUsamaFallback = "I can answer about Usama's projects, skills, education, awards, experience, languages, and contact. Try asking: \"What is your GPA?\" You can also email mirzausamaikram@gmail.com.";
+const askUsamaFallback = "I do not have a ready answer for that yet. Try asking about my skills, my education, GoodClass.AI, HK Smart Transport, or my awards or email me at mirzausamaikram@gmail.com and I will answer myself.";
 
 const askUsamaAnswers = [
     {
         keywords: ['who', 'about', 'yourself', 'introduce', 'hello', 'hi', 'tell me'],
         answer: 'I am Usama Ikram, a Junior Software Engineer in Hong Kong. I graduated from HKIIT with a Higher Diploma in Software Engineering (Credit) in June 2026, with a GPA of 3.30. I build small real projects with Python, FastAPI, Java, and JavaScript, and I was a team member on GoodClass.AI in the JPMorgan Career LaunchPad, Summer 2025.'
+    },
+    {
+        keywords: ['best', 'strongest', 'favourite', 'favorite', 'proud'],
+        answer: 'My strongest full-stack project is HK Smart Transport, a Hong Kong public transport app with a FastAPI backend and a SvelteKit and TypeScript frontend. My most unusual project is MR Smart Inspector, a Swift and visionOS app for Apple Vision Pro, where I was one of the Top 4 performers in my STEAM internship and received a HK$5,000 award.'
+    },
+    {
+        keywords: ['fastapi', 'backend api', 'python api'],
+        answer: 'I have used FastAPI in HK Smart Transport, for routing, stations, geocoding, and bus ETA endpoints, in MicroClimate HK as the proposed backend API, and in my Event Ticket Logger, a ticket and incident API with MongoDB. I like FastAPI for its clear structure, Pydantic validation, and automatic API docs.'
+    },
+    {
+        keywords: ['python'],
+        answer: 'Python is my main language. I used it for GoodClass.AI question generation with the Gemini API, for the FastAPI backends in HK Smart Transport and Event Ticket Logger, for the Flask scheduling service in Climate Loop, and for data work with NumPy, Pandas, and Scikit-learn.'
+    },
+    {
+        keywords: ['java'],
+        answer: 'My main Java project is the CCHC Clinic System, built with Jakarta Servlets, JSP, JDBC, and MySQL, with booking and queue features. I also built a Musical Ensemble Management System and a Bank Teller Simulation in Java for coursework, using object-oriented design patterns.'
+    },
+    {
+        keywords: ['goodclass', 'jpmorgan project', 'gemini project'],
+        answer: 'GoodClass.AI was a team project in the JPMorgan Career LaunchPad, Summer 2025, where I was one team member in the IT and Technology Team. My part was Python and Gemini question generation: generating new multiple-choice and long questions at three difficulty levels, rewriting long-question structure, and adding a one-line title to each question.'
+    },
+    {
+        keywords: ['hk smart', 'transport', 'bus', 'mtr'],
+        answer: 'HK Smart Transport is my full-stack Hong Kong public transport app. The backend is FastAPI in Python, with separate routers for geocoding, stations, nearby search, route planning, points of interest, and CityBus ETA. The frontend is SvelteKit 5 with TypeScript and Leaflet maps, with pages for the map, route planner, itinerary, and nearby stations.'
+    },
+    {
+        keywords: ['cchc', 'clinic', 'hospital', 'booking system'],
+        answer: 'The CCHC Clinic System is an enterprise Java project built with Jakarta Servlets, JSP, JDBC, and MySQL. It handles clinic booking and queue work, so patients, appointments, and the waiting queue are managed in one system instead of on paper.'
+    },
+    {
+        keywords: ['mr smart', 'inspector', 'vision pro', 'swift', 'ar', 'mixed reality'],
+        answer: 'MR Smart Inspector is a Mixed Reality inspection app for Apple Vision Pro, built with Swift, SwiftUI, RealityKit, and Core ML during my STEAM internship in August to September 2025, where I was a Top 4 performer. It overlays inspection information in AR, classifies assets and defects, and supports maintenance reports.'
+    },
+    {
+        keywords: ['climate', 'microclimate', 'weather', 'energy'],
+        answer: 'Climate Loop is a concept platform for coordinating cooling schedules in Hong Kong high-rises, built with Next.js 14, TypeScript, Three.js for 3D thermal views, and a Python Flask scheduling service. MicroClimate HK is a hyperlocal weather idea using a SvelteKit front end and a FastAPI backend. In both projects the data is simulated or modelled, not live measured data, and I present them as concept builds.'
+    },
+    {
+        keywords: ['ai', 'llm', 'machine learning', 'gemini', 'artificial intelligence'],
+        answer: 'On GoodClass.AI I used Python with the Gemini API and Pydantic schemas to generate and structure exam questions. In coursework I earned an A in Artificial Intelligence and Machine Learning and used NumPy, Pandas, and Scikit-learn. In MR Smart Inspector I used Core ML for asset and defect classification.'
+    },
+    {
+        keywords: ['algorithm', 'a star', 'a*', 'ucs', 'search', 'data structure'],
+        answer: 'Yes. In my Hong Kong road network project I implemented A* Search and Uniform Cost Search (UCS) for shortest-path problems in Jupyter notebooks. I also studied data structures, sorting, and searching, and earned strong grades in Operating Systems and Discrete Mathematics.'
+    },
+    {
+        keywords: ['language', 'speak', 'cantonese', 'urdu', 'english', 'hindi', 'arabic'],
+        answer: 'I code in Python and Java, and I talk to people in English (fluent), Urdu, Hindi, and Punjabi (fluent), Arabic (advanced), and Cantonese (basic).'
     },
     {
         keywords: ['code', 'coding', 'programming language', 'languages does usama code', 'python', 'java'],
