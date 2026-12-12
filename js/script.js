@@ -518,121 +518,37 @@ const askUsamaInput = document.getElementById('ask-usama-input');
 const askUsamaMessages = document.getElementById('ask-usama-messages');
 const askUsamaSuggestions = document.getElementById('ask-usama-suggestions');
 
-const askUsamaFallback = "I do not have a ready answer for that yet. Try asking about my skills, my education, GoodClass.AI, HK Smart Transport, or my awards or email me at mirzausamaikram@gmail.com and I will answer myself.";
+const askUsamaFallbacks = [
+    "I do not have a ready answer for that yet. Try asking about my skills, my education, GoodClass.AI, HK Smart Transport, or my awards or email me at mirzausamaikram@gmail.com and I will answer myself.",
+    "Try one of the suggested questions below — they all work."
+];
+let askUsamaFallbackIndex = 0;
 
 const askUsamaAnswers = [
+    { keywords: ['who', 'about', 'yourself', 'introduce', 'hello', 'hi', 'tell me'], answer: 'I am Usama Ikram, a Junior Software Engineer in Hong Kong. I graduated from HKIIT with a Higher Diploma in Software Engineering (Credit) in June 2026, with a GPA of 3.30. I build small real projects with Python, FastAPI, Java, and JavaScript, and I was a team member on GoodClass.AI in the JPMorgan Career LaunchPad, Summer 2025.' },
     {
-        keywords: ['who', 'about', 'yourself', 'introduce', 'hello', 'hi', 'tell me'],
-        answer: 'I am Usama Ikram, a Junior Software Engineer in Hong Kong. I graduated from HKIIT with a Higher Diploma in Software Engineering (Credit) in June 2026, with a GPA of 3.30. I build small real projects with Python, FastAPI, Java, and JavaScript, and I was a team member on GoodClass.AI in the JPMorgan Career LaunchPad, Summer 2025.'
+        keywords: ['why', 'hire', 'strength', 'strengths'],
+        answer: 'You should hire me because my claims are checkable: a Higher Diploma (Credit) with GPA 3.30, a JPMorgan Gold Prize, team LLM work on GoodClass.AI, a full-stack FastAPI and SvelteKit transport app, an enterprise Java clinic system, a Vision Pro app that finished Top 4 in my internship, and five spoken languages for team and client work.'
     },
-    {
-        keywords: ['best', 'strongest', 'favourite', 'favorite', 'proud'],
-        answer: 'My strongest full-stack project is HK Smart Transport, a Hong Kong public transport app with a FastAPI backend and a SvelteKit and TypeScript frontend. My most unusual project is MR Smart Inspector, a Swift and visionOS app for Apple Vision Pro, where I was one of the Top 4 performers in my STEAM internship and received a HK$5,000 award.'
-    },
-    {
-        keywords: ['fastapi', 'backend api', 'python api'],
-        answer: 'I have used FastAPI in HK Smart Transport, for routing, stations, geocoding, and bus ETA endpoints, in MicroClimate HK as the proposed backend API, and in my Event Ticket Logger, a ticket and incident API with MongoDB. I like FastAPI for its clear structure, Pydantic validation, and automatic API docs.'
-    },
-    {
-        keywords: ['python'],
-        answer: 'Python is my main language. I used it for GoodClass.AI question generation with the Gemini API, for the FastAPI backends in HK Smart Transport and Event Ticket Logger, for the Flask scheduling service in Climate Loop, and for data work with NumPy, Pandas, and Scikit-learn.'
-    },
-    {
-        keywords: ['java'],
-        answer: 'My main Java project is the CCHC Clinic System, built with Jakarta Servlets, JSP, JDBC, and MySQL, with booking and queue features. I also built a Musical Ensemble Management System and a Bank Teller Simulation in Java for coursework, using object-oriented design patterns.'
-    },
-    {
-        keywords: ['goodclass', 'jpmorgan project', 'gemini project'],
-        answer: 'GoodClass.AI was a team project in the JPMorgan Career LaunchPad, Summer 2025, where I was one team member in the IT and Technology Team. My part was Python and Gemini question generation: generating new multiple-choice and long questions at three difficulty levels, rewriting long-question structure, and adding a one-line title to each question.'
-    },
-    {
-        keywords: ['hk smart', 'transport', 'bus', 'mtr'],
-        answer: 'HK Smart Transport is my full-stack Hong Kong public transport app. The backend is FastAPI in Python, with separate routers for geocoding, stations, nearby search, route planning, points of interest, and CityBus ETA. The frontend is SvelteKit 5 with TypeScript and Leaflet maps, with pages for the map, route planner, itinerary, and nearby stations.'
-    },
-    {
-        keywords: ['cchc', 'clinic', 'hospital', 'booking system'],
-        answer: 'The CCHC Clinic System is an enterprise Java project built with Jakarta Servlets, JSP, JDBC, and MySQL. It handles clinic booking and queue work, so patients, appointments, and the waiting queue are managed in one system instead of on paper.'
-    },
-    {
-        keywords: ['mr smart', 'inspector', 'vision pro', 'swift', 'ar', 'mixed reality'],
-        answer: 'MR Smart Inspector is a Mixed Reality inspection app for Apple Vision Pro, built with Swift, SwiftUI, RealityKit, and Core ML during my STEAM internship in August to September 2025, where I was a Top 4 performer. It overlays inspection information in AR, classifies assets and defects, and supports maintenance reports.'
-    },
-    {
-        keywords: ['climate', 'microclimate', 'weather', 'energy'],
-        answer: 'Climate Loop is a concept platform for coordinating cooling schedules in Hong Kong high-rises, built with Next.js 14, TypeScript, Three.js for 3D thermal views, and a Python Flask scheduling service. MicroClimate HK is a hyperlocal weather idea using a SvelteKit front end and a FastAPI backend. In both projects the data is simulated or modelled, not live measured data, and I present them as concept builds.'
-    },
-    {
-        keywords: ['ai', 'llm', 'machine learning', 'gemini', 'artificial intelligence'],
-        answer: 'On GoodClass.AI I used Python with the Gemini API and Pydantic schemas to generate and structure exam questions. In coursework I earned an A in Artificial Intelligence and Machine Learning and used NumPy, Pandas, and Scikit-learn. In MR Smart Inspector I used Core ML for asset and defect classification.'
-    },
-    {
-        keywords: ['algorithm', 'a star', 'a*', 'ucs', 'search', 'data structure'],
-        answer: 'Yes. In my Hong Kong road network project I implemented A* Search and Uniform Cost Search (UCS) for shortest-path problems in Jupyter notebooks. I also studied data structures, sorting, and searching, and earned strong grades in Operating Systems and Discrete Mathematics.'
-    },
-    {
-        keywords: ['language', 'speak', 'cantonese', 'urdu', 'english', 'hindi', 'arabic'],
-        answer: 'I code in Python and Java, and I talk to people in English (fluent), Urdu, Hindi, and Punjabi (fluent), Arabic (advanced), and Cantonese (basic).'
-    },
-    {
-        keywords: ['experience', 'internship', 'job', 'work', 'steam'],
-        answer: 'I completed a STEAM internship in August to September 2025, building MR Smart Inspector and finishing as a Top 4 performer. In Summer 2025 I was in the IT and Technology Team for GoodClass.AI in the JPMorgan Career LaunchPad Phase 3 PathBuilders Program. Before software, I worked as a supervisor, which gave me real team and operations experience.'
-    },
-    {
-        keywords: ['github', 'code', 'portfolio', 'linkedin', 'cv', 'resume'],
-        answer: 'My GitHub is github.com/mirzausamaikram, my LinkedIn is linkedin.com/in/usama-ikram-bb08991b0, my portfolio is portfolio-website-six-xi-50.vercel.app, and you can download my CV from this portfolio. Please note that some projects, like GoodClass.AI, are team or company projects, so their code is not public.'
-    },
-    {
-        keywords: ['contact', 'email', 'hire', 'job', 'available', 'reach'],
-        answer: 'My target role is Junior Software Engineer or Graduate Trainee; Junior Software Engineer is my first choice. Junior Full Stack Developer is a fallback only, and I do not target Android roles. Contact me at mirzausamaikram@gmail.com, on LinkedIn at linkedin.com/in/usama-ikram-bb08991b0, or see my code at github.com/mirzausamaikram and my portfolio at portfolio-website-six-xi-50.vercel.app.'
-    },
-    {
-        keywords: ['code', 'coding', 'programming language', 'languages does usama code', 'python', 'java'],
-        answer: 'Usama codes primarily in Python and Java. His wider web and software tools include JavaScript, TypeScript, Swift, C#, HTML, CSS, PHP, React, FastAPI, Flask, Spring Boot, and SQL/MySQL.'
-    },
-    {
-        keywords: ['speak', 'human language', 'urdu', 'hindi', 'punjabi', 'arabic', 'cantonese'],
-        answer: 'Usama speaks English, Urdu, Hindi, Punjabi, and Arabic. He also speaks a little Cantonese.'
-    },
-    {
-        keywords: ['project', 'built', 'portfolio'],
-        answer: 'Usama has built Climate Loop, MicroClimate HK, GoodClass.AI, MRsmartinspector, HK Smart Transport, CCHC Clinic System, Smile & Sunshine, and a multi-service dynamic PHP web application.'
-    },
-    {
-        keywords: ['hk smart transport', 'transport', 'bus', 'mtr', 'ferry'],
-        answer: 'HK Smart Transport is a Hong Kong public transport navigator that combines MTR, bus, and ferry journey planning, interactive maps, nearby stations, and an AI-assisted itinerary experience. It uses SvelteKit, TypeScript, Leaflet, FastAPI, and Python.'
-    },
-    {
-        keywords: ['cchc', 'clinic', 'appointment', 'queue'],
-        answer: 'CCHC Clinic System is a Java clinic management project with login, appointment booking and rescheduling, queue management, notifications, admin reports, CSV import, JSP, Jakarta Servlets, JDBC, and MySQL.'
-    },
-    {
-        keywords: ['goodclass', 'jpmorgan', 'launchpad'],
-        answer: 'Usama was an IT and Tech Team Member on GoodClass.AI during the JPMorgan Career Launchpad. He helped build the Python and Gemini question-generation functionality and earned the JPMorgan Gold Prize and Summit Award.'
-    },
-    {
-        keywords: ['mrsmart', 'vision', 'visionos', 'swift'],
-        answer: 'MRsmartinspector is an AI-assisted AR maintenance application for Apple Vision Pro. Usama helped develop it with Swift and visionOS, and it ranked Top 4 in the VTC STEAM Program.'
-    },
-    {
-        keywords: ['award', 'prize', 'scholarship', 'recognition'],
-        answer: 'Usama won the JPMorgan Gold Prize of HK$2,000, the JPMorgan Summit Award of HK$1,000, and a VTC Scholarship of HK$5,000.'
-    },
-    {
-        keywords: ['experience', 'work', 'job', 'fifa', 'intern'],
-        answer: 'Usama has software experience through JPMorgan Career Launchpad and the VTC STEAM Program. He also has event operations experience from leading teams during international sporting events.'
-    },
-    {
-        keywords: ['education', 'study', 'studied', 'diploma', 'hkiit', 'college', 'university', 'degree'],
-        answer: 'I completed a Higher Diploma in Software Engineering (Credit) at HKIIT, Hong Kong, from September 2024 to June 2026, with a cumulative GPA of 3.30. My strongest modules included Operating Systems (A), Artificial Intelligence and Machine Learning (A), and Software Project Management (A).'
-    },
-    {
-        keywords: ['gpa', 'grade', 'grades', 'marks', 'transcript'],
-        answer: 'My cumulative GPA is 3.30 for my Higher Diploma in Software Engineering (Credit) at HKIIT, awarded in June 2026.'
-    },
-    {
-        keywords: ['contact', 'email', 'linkedin', 'github', 'hire', 'available', 'reach'],
-        answer: 'Usama is open to junior software engineering opportunities. Email mirzausamaikram@gmail.com, connect on LinkedIn at linkedin.com/in/usama-ikram-bb08991b0, or view code at github.com/mirzausamaikram.'
-    }
+    { keywords: ['best', 'strongest', 'favourite', 'favorite', 'proud'], answer: 'My strongest full-stack project is HK Smart Transport, a Hong Kong public transport app with a FastAPI backend and a SvelteKit and TypeScript frontend. My most unusual project is MR Smart Inspector, a Swift and visionOS app for Apple Vision Pro, where I was one of the Top 4 performers in my STEAM internship and received a HK$5,000 award.' },
+    { keywords: ['fastapi', 'backend api', 'python api'], answer: 'I have used FastAPI in HK Smart Transport, for routing, stations, geocoding, and bus ETA endpoints, in MicroClimate HK as the proposed backend API, and in my Event Ticket Logger, a ticket and incident API with MongoDB. I like FastAPI for its clear structure, Pydantic validation, and automatic API docs.' },
+    { keywords: ['python', 'built in python'], answer: 'GoodClass.AI question generation with Gemini, FastAPI backends for HK Smart Transport and Event Ticket Logger, a Flask scheduling service for Climate Loop, and data work with NumPy, Pandas, and Scikit-learn.' },
+    { keywords: ['java'], answer: 'My main Java project is the CCHC Clinic System, built with Jakarta Servlets, JSP, JDBC, and MySQL, with booking and queue features. I also built a Musical Ensemble Management System and a Bank Teller Simulation in Java for coursework, using object-oriented design patterns.' },
+    { keywords: ['goodclass', 'jpmorgan project', 'gemini project', 'jpmorgan role', 'what was your role'], answer: 'Team member in the IT and Technology Team on GoodClass.AI, JPMorgan Career LaunchPad, Summer 2025. My part was Python and Gemini question generation. I was not the sole maker, and I do not claim to have built it end to end in 6 weeks. I am also a JPMorgan Gold Prize Winner.' },
+    { keywords: ['hk smart transport', 'what is hk smart', 'transport', 'bus', 'mtr'], answer: 'A full-stack Hong Kong transport app: FastAPI backend with routers for geocoding, stations, nearby search, route planning, points of interest, and CityBus ETA, and a SvelteKit 5 and TypeScript frontend with Leaflet maps.' },
+    { keywords: ['cchc clinic', 'what is cchc', 'clinic', 'hospital', 'booking system'], answer: 'An enterprise Java clinic system built with Jakarta Servlets, JSP, JDBC, and MySQL, handling clinic booking and queue.' },
+    { keywords: ['mr smart', 'inspector', 'vision pro', 'swift', 'ar', 'mixed reality'], answer: 'MR Smart Inspector is a Mixed Reality inspection app for Apple Vision Pro, built with Swift, SwiftUI, RealityKit, and Core ML during my STEAM internship in August to September 2025, where I was a Top 4 performer. It overlays inspection information in AR, classifies assets and defects, and supports maintenance reports.' },
+    { keywords: ['technologies', 'tech stack', 'tools', 'what do you use'], answer: 'Core: Python, Java, JavaScript, TypeScript, Swift, FastAPI, Flask, React, SvelteKit, Next.js, MySQL, PostgreSQL, SQLite, MongoDB, Git, GitHub, and Docker. Familiar from school: Angular, Angular.js, Django, .NET, Anaconda, Canva, and Figma.' },
+    { keywords: ['language', 'speak', 'cantonese', 'urdu', 'english', 'hindi', 'arabic'], answer: 'English (fluent), Urdu, Hindi, and Punjabi (fluent), Arabic (advanced), and Cantonese (basic).' },
+    { keywords: ['open to work', 'looking for a job', 'available', 'contact', 'email', 'hire', 'job', 'reach'], answer: 'Yes. My first choice is Junior Software Engineer or Graduate Trainee. Junior Full Stack Developer is a fallback only, and I do not target Android roles. Contact me at mirzausamaikram@gmail.com, on LinkedIn at linkedin.com/in/usama-ikram-bb08991b0, or see my code at github.com/mirzausamaikram and my portfolio at portfolio-website-six-xi-50.vercel.app.' },
+    { keywords: ['experience', 'internship', 'work', 'steam'], answer: 'I completed a STEAM internship in August to September 2025, building MR Smart Inspector and finishing as a Top 4 performer. In Summer 2025 I was in the IT and Technology Team for GoodClass.AI in the JPMorgan Career LaunchPad Phase 3 PathBuilders Program. Before software, I worked as a supervisor, which gave me real team and operations experience.' },
+    { keywords: ['github', 'code', 'portfolio', 'linkedin', 'cv', 'resume', 'where can i see'], answer: 'My GitHub is github.com/mirzausamaikram, my LinkedIn is linkedin.com/in/usama-ikram-bb08991b0, my portfolio is portfolio-website-six-xi-50.vercel.app, and you can download my CV from this portfolio. Please note that some projects, like GoodClass.AI, are team or company projects, so their code is not public.' },
+    { keywords: ['climate', 'microclimate', 'weather', 'energy'], answer: 'Climate Loop is a concept platform for coordinating cooling schedules in Hong Kong high-rises, built with Next.js 14, TypeScript, Three.js for 3D thermal views, and a Python Flask scheduling service. MicroClimate HK is a hyperlocal weather idea using a SvelteKit front end and a FastAPI backend. In both projects the data is simulated or modelled, not live measured data, and I present them as concept builds.' },
+    { keywords: ['ai', 'llm', 'machine learning', 'gemini', 'artificial intelligence'], answer: 'On GoodClass.AI I used Python with the Gemini API and Pydantic schemas to generate and structure exam questions. In coursework I earned an A in Artificial Intelligence and Machine Learning and used NumPy, Pandas, and Scikit-learn. In MR Smart Inspector I used Core ML for asset and defect classification.' },
+    { keywords: ['algorithm', 'a star', 'a*', 'ucs', 'search', 'data structure'], answer: 'Yes. In my Hong Kong road network project I implemented A* Search and Uniform Cost Search (UCS) for shortest-path problems in Jupyter notebooks. I also studied data structures, sorting, and searching, and earned strong grades in Operating Systems and Discrete Mathematics.' },
+    { keywords: ['education', 'study', 'studied', 'diploma', 'hkiit', 'college', 'university', 'degree'], answer: 'I completed a Higher Diploma in Software Engineering (Credit) at HKIIT, Hong Kong, from September 2024 to June 2026, with a cumulative GPA of 3.30. My strongest modules included Operating Systems (A), Artificial Intelligence and Machine Learning (A), and Software Project Management (A).' },
+    { keywords: ['gpa', 'grade', 'grades', 'marks', 'transcript'], answer: 'My cumulative GPA is 3.30 for my Higher Diploma in Software Engineering (Credit) at HKIIT, awarded in June 2026.' },
+    { keywords: ['award', 'prize', 'scholarship', 'recognition'], answer: 'Usama won the JPMorgan Gold Prize of HK$2,000, the JPMorgan Summit Award of HK$1,000, and a VTC Scholarship of HK$5,000.' }
 ];
 
 const normalizeAskUsamaText = (text) => text.toLowerCase().replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -654,8 +570,13 @@ const findAskUsamaAnswer = (question) => {
         }
     });
 
-    const match = bestScore > 0 ? bestMatch : null;
-    return match ? match.answer : askUsamaFallback;
+    if (bestScore > 0 && bestMatch) {
+        return bestMatch.answer;
+    }
+
+    const fallback = askUsamaFallbacks[askUsamaFallbackIndex];
+    askUsamaFallbackIndex = (askUsamaFallbackIndex + 1) % askUsamaFallbacks.length;
+    return fallback;
 };
 
 const addAskUsamaMessage = (text, sender) => {
