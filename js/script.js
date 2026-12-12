@@ -519,8 +519,7 @@ const askUsamaMessages = document.getElementById('ask-usama-messages');
 const askUsamaSuggestions = document.getElementById('ask-usama-suggestions');
 
 const askUsamaFallbacks = [
-    "I do not have a ready answer for that yet. Try asking about my skills, my education, GoodClass.AI, HK Smart Transport, or my awards or email me at mirzausamaikram@gmail.com and I will answer myself.",
-    "Try one of the suggested questions below — they all work."
+    "I do not have a fixed answer for that yet. Please email me at mirzausamaikram@gmail.com"
 ];
 let askUsamaFallbackIndex = 0;
 
@@ -546,9 +545,9 @@ const askUsamaAnswers = [
     { keywords: ['github', 'code', 'portfolio', 'linkedin', 'cv', 'resume', 'where can i see'], answer: 'My GitHub is github.com/mirzausamaikram, my LinkedIn is linkedin.com/in/usama-ikram-bb08991b0, my portfolio is portfolio-website-six-xi-50.vercel.app, and you can download my CV from this portfolio. Please note that some projects, like GoodClass.AI, are team or company projects, so their code is not public.' },
     { keywords: ['climate', 'microclimate', 'weather', 'energy'], answer: 'Climate Loop is a concept platform for coordinating cooling schedules in Hong Kong high-rises, built with Next.js 14, TypeScript, Three.js for 3D thermal views, and a Python Flask scheduling service. MicroClimate HK is a hyperlocal weather idea using a SvelteKit front end and a FastAPI backend. In both projects the data is simulated or modelled, not live measured data, and I present them as concept builds.' },
     { keywords: ['ai', 'llm', 'machine learning', 'gemini', 'artificial intelligence'], answer: 'On GoodClass.AI I used Python with the Gemini API and Pydantic schemas to generate and structure exam questions. In coursework I earned an A in Artificial Intelligence and Machine Learning and used NumPy, Pandas, and Scikit-learn. In MR Smart Inspector I used Core ML for asset and defect classification.' },
-    { keywords: ['algorithm', 'a star', 'a*', 'ucs', 'search', 'data structure'], answer: 'Yes. In my Hong Kong road network project I implemented A* Search and Uniform Cost Search (UCS) for shortest-path problems in Jupyter notebooks. I also studied data structures, sorting, and searching, and earned strong grades in Operating Systems and Discrete Mathematics.' },
-    { keywords: ['education', 'study', 'studied', 'diploma', 'hkiit', 'college', 'university', 'degree'], answer: 'I completed a Higher Diploma in Software Engineering (Credit) at HKIIT, Hong Kong, from September 2024 to June 2026, with a cumulative GPA of 3.30. My strongest modules included Operating Systems (A), Artificial Intelligence and Machine Learning (A), and Software Project Management (A).' },
-    { keywords: ['gpa', 'grade', 'grades', 'marks', 'transcript'], answer: 'My cumulative GPA is 3.30 for my Higher Diploma in Software Engineering (Credit) at HKIIT, awarded in June 2026.' },
+    { keywords: ['algorithm', 'a star', 'ucs', 'uniform cost search', 'data structure', 'sorting', 'searching'], answer: 'Yes. In my Hong Kong road network project I implemented A* Search and Uniform Cost Search (UCS) for shortest-path problems in Jupyter notebooks. I also studied data structures, sorting, and searching, and earned strong grades in Operating Systems and Discrete Mathematics.' },
+    { keywords: ['education', 'study', 'studied', 'diploma', 'hkiit', 'college', 'university', 'degree'], answer: 'Higher Diploma in Software Engineering (Credit), HKIIT, 2024 to 2026.' },
+    { keywords: ['gpa', 'grade', 'grades', 'marks', 'transcript'], answer: 'My cumulative GPA is 3.30. Year 1 was 3.19, Year 2 was about 3.38.' },
     { keywords: ['award', 'prize', 'scholarship', 'recognition'], answer: 'Usama won the JPMorgan Gold Prize of HK$2,000, the JPMorgan Summit Award of HK$1,000, and a VTC Scholarship of HK$5,000.' }
 ];
 
@@ -583,13 +582,32 @@ const findAskUsamaAnswer = (question) => {
         return "Please contact Usama at mirzausamaikram@gmail.com for that.";
     }
 
+    const gpaRule = askUsamaAnswers.find((item) => item.keywords.includes('gpa'));
+    if (gpaRule && new RegExp(`(^|\\s)gpa(\\s|$)`).test(normalized)) {
+        return gpaRule.answer;
+    }
+
+    const educationRule = askUsamaAnswers.find((item) => item.keywords.includes('education'));
+    if (educationRule && new RegExp(`(^|\\s)(education|hkiit|diploma|degree)(\\s|$)`).test(normalized)) {
+        return educationRule.answer;
+    }
+
     let bestMatch = null;
     let bestScore = 0;
 
+    const hasKeywordMatch = (keyword) => {
+        const normalizedKeyword = normalizeAskUsamaText(keyword);
+        if (!normalizedKeyword) return false;
+        if (normalized === normalizedKeyword) return true;
+        const escapedKeyword = normalizedKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp(`(^|\\s)${escapedKeyword}(\\s|$)`).test(normalized);
+    };
+
     askUsamaAnswers.forEach((item) => {
         const score = item.keywords.reduce((total, keyword) => {
+            if (!hasKeywordMatch(keyword)) return total;
             const normalizedKeyword = normalizeAskUsamaText(keyword);
-            return total + (normalized === normalizedKeyword || normalized.includes(normalizedKeyword) ? 1 : 0);
+            return total + normalizedKeyword.length;
         }, 0);
 
         if (score > bestScore) {
