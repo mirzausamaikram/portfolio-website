@@ -507,3 +507,126 @@ if (workExpTabs.length > 0 && workExpDetails && workExpRole && workExpPeriod && 
 
     renderWorkExpDetails(workExpTabs.find((tab) => tab.classList.contains('is-active')) || workExpTabs[0]);
 }
+
+// Ask About Usama: rule-based, local portfolio assistant
+const askUsamaWidget = document.getElementById('ask-usama-widget');
+const askUsamaPanel = document.getElementById('ask-usama-panel');
+const askUsamaLauncher = document.getElementById('ask-usama-launcher');
+const askUsamaClose = document.getElementById('ask-usama-close');
+const askUsamaForm = document.getElementById('ask-usama-form');
+const askUsamaInput = document.getElementById('ask-usama-input');
+const askUsamaMessages = document.getElementById('ask-usama-messages');
+const askUsamaSuggestions = document.getElementById('ask-usama-suggestions');
+
+const askUsamaFallback = "I can answer about Usama's projects, skills, education, awards, experience, languages, and contact.";
+
+const askUsamaAnswers = [
+    {
+        keywords: ['what does usama do', 'who is usama', 'about usama', 'target role', 'software engineer'],
+        answer: 'Usama Ikram is a Junior Software Engineer who builds Python and Java applications, AI-integrated web products, full-stack systems, and practical user-focused projects.'
+    },
+    {
+        keywords: ['code', 'coding', 'programming language', 'languages does usama code', 'python', 'java'],
+        answer: 'Usama codes primarily in Python and Java. His wider web and software tools include JavaScript, TypeScript, Swift, C#, HTML, CSS, PHP, React, FastAPI, Flask, Spring Boot, and SQL/MySQL.'
+    },
+    {
+        keywords: ['speak', 'human language', 'urdu', 'hindi', 'punjabi', 'arabic', 'cantonese'],
+        answer: 'Usama speaks English, Urdu, Hindi, Punjabi, and Arabic. He also speaks a little Cantonese.'
+    },
+    {
+        keywords: ['project', 'built', 'portfolio'],
+        answer: 'Usama has built Climate Loop, MicroClimate HK, GoodClass.AI, MRsmartinspector, HK Smart Transport, CCHC Clinic System, Smile & Sunshine, and a multi-service dynamic PHP web application.'
+    },
+    {
+        keywords: ['hk smart transport', 'transport', 'bus', 'mtr', 'ferry'],
+        answer: 'HK Smart Transport is a Hong Kong public transport navigator that combines MTR, bus, and ferry journey planning, interactive maps, nearby stations, and an AI-assisted itinerary experience. It uses SvelteKit, TypeScript, Leaflet, FastAPI, and Python.'
+    },
+    {
+        keywords: ['cchc', 'clinic', 'appointment', 'queue'],
+        answer: 'CCHC Clinic System is a Java clinic management project with login, appointment booking and rescheduling, queue management, notifications, admin reports, CSV import, JSP, Jakarta Servlets, JDBC, and MySQL.'
+    },
+    {
+        keywords: ['goodclass', 'jpmorgan', 'launchpad'],
+        answer: 'Usama was an IT and Tech Team Member on GoodClass.AI during the JPMorgan Career Launchpad. He helped build the Python and Gemini question-generation functionality and earned the JPMorgan Gold Prize and Summit Award.'
+    },
+    {
+        keywords: ['mrsmart', 'vision', 'visionos', 'swift'],
+        answer: 'MRsmartinspector is an AI-assisted AR maintenance application for Apple Vision Pro. Usama helped develop it with Swift and visionOS, and it ranked Top 4 in the VTC STEAM Program.'
+    },
+    {
+        keywords: ['award', 'prize', 'scholarship', 'recognition'],
+        answer: 'Usama won the JPMorgan Gold Prize of HK$2,000, the JPMorgan Summit Award of HK$1,000, and a VTC Scholarship of HK$5,000.'
+    },
+    {
+        keywords: ['experience', 'work', 'job', 'fifa', 'intern'],
+        answer: 'Usama has software experience through JPMorgan Career Launchpad and the VTC STEAM Program. He also has event operations experience from leading teams during international sporting events.'
+    },
+    {
+        keywords: ['education', 'study', 'degree', 'school', 'hkiit'],
+        answer: 'Usama is studying a Higher Diploma in Software Engineering at HKIIT in Hong Kong, with a 3.30 GPA. He also completed an Associate Bachelor\'s Degree in Arts at Punjab University.'
+    },
+    {
+        keywords: ['contact', 'email', 'linkedin', 'github', 'hire', 'available', 'reach'],
+        answer: 'Usama is open to junior software engineering opportunities. Email mirzausamaikram@gmail.com, connect on LinkedIn at linkedin.com/in/usama-ikram-bb08991b0, or view code at github.com/mirzausamaikram.'
+    }
+];
+
+const normalizeAskUsamaText = (text) => text.toLowerCase().replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+const findAskUsamaAnswer = (question) => {
+    const normalized = normalizeAskUsamaText(question);
+    const match = askUsamaAnswers.find((item) => item.keywords.some((keyword) => normalized.includes(normalizeAskUsamaText(keyword))));
+    return match ? match.answer : askUsamaFallback;
+};
+
+const addAskUsamaMessage = (text, sender) => {
+    if (!askUsamaMessages) return;
+    const message = document.createElement('div');
+    message.className = `ask-usama-message ${sender}`;
+    message.textContent = text;
+    askUsamaMessages.appendChild(message);
+    askUsamaMessages.scrollTop = askUsamaMessages.scrollHeight;
+};
+
+const setAskUsamaOpen = (open) => {
+    if (!askUsamaPanel || !askUsamaLauncher) return;
+    askUsamaPanel.classList.toggle('open', open);
+    askUsamaPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    askUsamaLauncher.setAttribute('aria-expanded', open ? 'true' : 'false');
+    askUsamaLauncher.hidden = open;
+    if (open) {
+        window.setTimeout(() => askUsamaInput && askUsamaInput.focus(), 220);
+    }
+};
+
+const submitAskUsamaQuestion = (question) => {
+    const cleanQuestion = question.trim();
+    if (!cleanQuestion) return;
+    addAskUsamaMessage(cleanQuestion, 'user');
+    window.setTimeout(() => {
+        addAskUsamaMessage(findAskUsamaAnswer(cleanQuestion), 'bot');
+    }, 180);
+};
+
+if (askUsamaWidget && askUsamaPanel && askUsamaLauncher) {
+    askUsamaLauncher.addEventListener('click', () => setAskUsamaOpen(true));
+    askUsamaClose && askUsamaClose.addEventListener('click', () => setAskUsamaOpen(false));
+
+    askUsamaForm && askUsamaForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitAskUsamaQuestion(askUsamaInput.value);
+        askUsamaInput.value = '';
+    });
+
+    askUsamaSuggestions && askUsamaSuggestions.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-question]');
+        if (!button) return;
+        submitAskUsamaQuestion(button.dataset.question);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && askUsamaPanel.classList.contains('open')) {
+            setAskUsamaOpen(false);
+        }
+    });
+}

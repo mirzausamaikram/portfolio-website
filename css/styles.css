@@ -2373,3 +2373,241 @@ body.profile-open #header .container {
         grid-template-columns: 1fr;
     }
 }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.ask-usama-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.ask-usama-launcher {
+    height: 52px;
+    border: 1px solid rgba(122, 212, 176, 0.5);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #17352f, #122a28);
+    color: #f4fff9;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 18px 0 8px;
+    cursor: pointer;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+}
+
+.ask-usama-launcher-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: #0b1020;
+    display: inline-grid;
+    place-items: center;
+}
+
+.ask-usama-panel {
+    width: min(380px, calc(100vw - 32px));
+    height: min(560px, calc(100vh - 110px));
+    border: 1px solid rgba(122, 212, 176, 0.26);
+    border-radius: 20px;
+    background: rgba(13, 20, 39, 0.98);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px) scale(0.98);
+    transform-origin: bottom right;
+    transition: opacity 0.22s ease, visibility 0.22s ease, transform 0.22s ease;
+}
+
+.ask-usama-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.ask-usama-header {
+    min-height: 68px;
+    padding: 12px 14px 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(122, 212, 176, 0.14);
+}
+
+.ask-usama-header > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.ask-usama-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+}
+
+.ask-usama-status {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #58d68d;
+    box-shadow: 0 0 12px rgba(88, 214, 141, 0.8);
+}
+
+.ask-usama-close {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+.ask-usama-close:hover {
+    background: rgba(122, 212, 176, 0.12);
+}
+
+.ask-usama-messages {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ask-usama-message {
+    max-width: 86%;
+    padding: 10px 12px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.ask-usama-message.bot {
+    align-self: flex-start;
+    background: #18243a;
+    border: 1px solid rgba(122, 212, 176, 0.12);
+}
+
+.ask-usama-message.user {
+    align-self: flex-end;
+    background: var(--accent-color);
+    color: #0b1020;
+}
+
+.ask-usama-suggestions {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    border-top: 1px solid rgba(122, 212, 176, 0.1);
+}
+
+.ask-usama-suggestions button {
+    flex: 0 0 auto;
+    border: 1px solid rgba(122, 212, 176, 0.24);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--secondary-color);
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 0.76rem;
+}
+
+.ask-usama-suggestions button:hover {
+    background: rgba(122, 212, 176, 0.12);
+}
+
+.ask-usama-form {
+    display: grid;
+    grid-template-columns: 1fr 42px;
+    gap: 8px;
+    padding: 10px 12px 12px;
+}
+
+.ask-usama-form input {
+    min-width: 0;
+    height: 42px;
+    border: 1px solid rgba(122, 212, 176, 0.22);
+    border-radius: 12px;
+    background: #10182a;
+    color: var(--secondary-color);
+    padding: 0 12px;
+    outline: none;
+}
+
+.ask-usama-form input:focus {
+    border-color: var(--accent-color);
+}
+
+.ask-usama-form button {
+    border: 0;
+    border-radius: 12px;
+    background: var(--accent-color);
+    color: #0b1020;
+    cursor: pointer;
+}
+
+.light-mode .ask-usama-panel {
+    background: rgba(255, 255, 255, 0.98);
+}
+
+.light-mode .ask-usama-message.bot {
+    background: #eef3f7;
+}
+
+.light-mode .ask-usama-form input {
+    background: #ffffff;
+}
+
+@media (max-width: 700px) {
+    .ask-usama-widget {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .ask-usama-launcher {
+        height: 48px;
+        padding-right: 14px;
+    }
+
+    .ask-usama-launcher-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .ask-usama-panel {
+        position: fixed;
+        right: 8px;
+        bottom: 8px;
+        width: calc(100vw - 16px);
+        height: min(620px, calc(100vh - 16px));
+    }
+
+    .scroll-to-top {
+        bottom: 72px;
+        right: 14px;
+    }
+}

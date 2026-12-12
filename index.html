@@ -565,6 +565,44 @@
     </div>
 </footer>
 
+<aside class="ask-usama-widget" id="ask-usama-widget" aria-label="Ask About Usama bot">
+    <section class="ask-usama-panel" id="ask-usama-panel" aria-hidden="true" aria-labelledby="ask-usama-title">
+        <header class="ask-usama-header">
+            <div>
+                <span class="ask-usama-status" aria-hidden="true"></span>
+                <h2 id="ask-usama-title">Ask About Usama</h2>
+            </div>
+            <button class="ask-usama-close" id="ask-usama-close" type="button" aria-label="Close Ask About Usama">
+                <i class="fas fa-times"></i>
+            </button>
+        </header>
+
+        <div class="ask-usama-messages" id="ask-usama-messages" aria-live="polite" role="log">
+            <div class="ask-usama-message bot">Hi. Choose a question below or ask about Usama's projects, skills, education, awards, experience, languages, or contact details.</div>
+        </div>
+
+        <div class="ask-usama-suggestions" id="ask-usama-suggestions" aria-label="Suggested questions">
+            <button type="button" data-question="What does Usama do?">What does Usama do?</button>
+            <button type="button" data-question="What languages does Usama code in?">Programming languages</button>
+            <button type="button" data-question="What projects has Usama built?">Projects</button>
+            <button type="button" data-question="What awards has Usama won?">Awards</button>
+        </div>
+
+        <form class="ask-usama-form" id="ask-usama-form">
+            <label class="visually-hidden" for="ask-usama-input">Ask about Usama</label>
+            <input id="ask-usama-input" name="question" type="text" autocomplete="off" placeholder="Ask a question..." maxlength="180">
+            <button type="submit" aria-label="Send question">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </section>
+
+    <button class="ask-usama-launcher" id="ask-usama-launcher" type="button" aria-expanded="false" aria-controls="ask-usama-panel">
+        <span class="ask-usama-launcher-icon"><i class="fas fa-comments"></i></span>
+        <span>Ask about Usama</span>
+    </button>
+</aside>
+
 <!-- Scroll to Top Button -->
 <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">
     <i class="fas fa-arrow-up"></i>
