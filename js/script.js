@@ -556,6 +556,33 @@ const normalizeAskUsamaText = (text) => text.toLowerCase().replace(/[^\w\s]/g, '
 
 const findAskUsamaAnswer = (question) => {
     const normalized = normalizeAskUsamaText(question);
+    const privateQuestionKeywords = [
+        'salary',
+        'pay',
+        'wage',
+        'visa',
+        'sponsorship',
+        'sponsor',
+        'immigration',
+        'work permit',
+        'marital',
+        'married',
+        'religion',
+        'politics',
+        'political',
+        'age',
+        'birthday',
+        'phone number',
+        'address',
+        'bank',
+        'passport',
+        'nationality'
+    ];
+
+    if (privateQuestionKeywords.some((keyword) => normalized.includes(keyword))) {
+        return "Please contact Usama at mirzausamaikram@gmail.com for that.";
+    }
+
     let bestMatch = null;
     let bestScore = 0;
 
