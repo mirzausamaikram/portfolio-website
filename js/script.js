@@ -267,6 +267,22 @@ const featuredProjectsData = {
         github: 'https://github.com/mirzausamaikram/MRSmartApp',
         demo: ''
     },
+    'hk-smart-transport': {
+        title: 'HK Smart Transport',
+        image: 'images/HK Smart Transport.svg',
+        description: 'A Hong Kong public transportation app for navigating MTR, buses, ferries, and nearby points of interest. It combines interactive mapping, geocoding, multi-modal route planning, and AI-assisted itinerary generation.',
+        tech: ['SvelteKit 2', 'Svelte', 'TypeScript', 'Leaflet', 'FastAPI', 'Python', 'OpenStreetMap'],
+        github: 'https://github.com/mirzausamaikram/hk-smart-transport',
+        demo: ''
+    },
+    'cchc-clinic': {
+        title: 'CCHC Clinic System',
+        image: 'images/CCHC Clinic System.svg',
+        description: 'A student-built clinic management system supporting login, appointment booking and rescheduling, queue management, notifications, administrative reports, and CSV patient data import.',
+        tech: ['Java', 'Jakarta Servlets', 'JSP', 'JavaBeans', 'DAO', 'JDBC', 'MySQL'],
+        github: 'https://github.com/mirzausamaikram/CCHC-Clinic-System',
+        demo: ''
+    },
     'ecommerce': {
         title: 'Smile & Sunshine E-Commerce Platform',
         image: 'images/Smile & Sunshine E-Commerce Platform.png',
@@ -277,7 +293,7 @@ const featuredProjectsData = {
     },
     'php-app': {
         title: 'Dynamic Web Application',
-        image: 'images/PHP_Project.png',
+        image: 'images/Dynamic Web Application.svg',
         description: 'A multi-service web architecture that links a PHP frontend, MySQL data layer, and Flask microservices. The project emphasizes service integration, data consistency, and robust error handling across systems.',
         tech: ['PHP', 'MySQL', 'Flask', 'REST API'],
         github: 'https://github.com/mirzausamaikram/PHP_Backend_Project',

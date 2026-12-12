@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#081827"/>
+  <rect x="42" y="42" width="876" height="456" rx="24" fill="#f8fafc"/>
+  <rect x="42" y="42" width="220" height="456" rx="24" fill="#12344d"/>
+  <rect x="238" y="42" width="24" height="456" fill="#12344d"/>
+  <rect x="82" y="82" width="140" height="48" rx="12" fill="#21c7a8"/>
+  <text x="152" y="113" text-anchor="middle" fill="#082033" font-family="Arial, sans-serif" font-size="22" font-weight="700">CCHC Clinic</text>
+  <g fill="#dbeafe" font-family="Arial, sans-serif" font-size="18">
+    <text x="82" y="174">Dashboard</text>
+    <text x="82" y="222">Appointments</text>
+    <text x="82" y="270">Queue</text>
+    <text x="82" y="318">Patients</text>
+    <text x="82" y="366">Reports</text>
+  </g>
+  <text x="300" y="112" fill="#102a43" font-family="Arial, sans-serif" font-size="30" font-weight="700">Clinic Dashboard</text>
+  <g>
+    <rect x="300" y="142" width="176" height="112" rx="16" fill="#ecfeff" stroke="#99f6e4"/>
+    <text x="324" y="176" fill="#64748b" font-family="Arial, sans-serif" font-size="18">Appointments</text>
+    <text x="324" y="226" fill="#12344d" font-family="Arial, sans-serif" font-size="42" font-weight="700">24</text>
+    <rect x="492" y="142" width="176" height="112" rx="16" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="516" y="176" fill="#64748b" font-family="Arial, sans-serif" font-size="18">In Queue</text>
+    <text x="516" y="226" fill="#12344d" font-family="Arial, sans-serif" font-size="42" font-weight="700">08</text>
+    <rect x="684" y="142" width="176" height="112" rx="16" fill="#f0fdf4" stroke="#bbf7d0"/>
+    <text x="708" y="176" fill="#64748b" font-family="Arial, sans-serif" font-size="18">Completed</text>
+    <text x="708" y="226" fill="#12344d" font-family="Arial, sans-serif" font-size="42" font-weight="700">16</text>
+  </g>
+  <rect x="300" y="282" width="560" height="168" rx="16" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="326" y="318" fill="#102a43" font-family="Arial, sans-serif" font-size="20" font-weight="700">Today's Schedule</text>
+  <g font-family="Arial, sans-serif" font-size="17">
+    <text x="326" y="358" fill="#475569">09:00  •  Lee, H.</text>
+    <rect x="720" y="336" width="112" height="32" rx="16" fill="#dcfce7"/>
+    <text x="776" y="358" text-anchor="middle" fill="#166534" font-size="15">Checked in</text>
+    <text x="326" y="402" fill="#475569">09:30  •  Wong, C.</text>
+    <rect x="720" y="380" width="112" height="32" rx="16" fill="#dbeafe"/>
+    <text x="776" y="402" text-anchor="middle" fill="#1d4ed8" font-size="15">Waiting</text>
+  </g>
+</svg>
