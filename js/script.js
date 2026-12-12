@@ -574,6 +574,18 @@ const askUsamaAnswers = [
         answer: 'I code in Python and Java, and I talk to people in English (fluent), Urdu, Hindi, and Punjabi (fluent), Arabic (advanced), and Cantonese (basic).'
     },
     {
+        keywords: ['experience', 'internship', 'job', 'work', 'steam'],
+        answer: 'I completed a STEAM internship in August to September 2025, building MR Smart Inspector and finishing as a Top 4 performer. In Summer 2025 I was in the IT and Technology Team for GoodClass.AI in the JPMorgan Career LaunchPad Phase 3 PathBuilders Program. Before software, I worked as a supervisor, which gave me real team and operations experience.'
+    },
+    {
+        keywords: ['github', 'code', 'portfolio', 'linkedin', 'cv', 'resume'],
+        answer: 'My GitHub is github.com/mirzausamaikram, my LinkedIn is linkedin.com/in/usama-ikram-bb08991b0, my portfolio is portfolio-website-six-xi-50.vercel.app, and you can download my CV from this portfolio. Please note that some projects, like GoodClass.AI, are team or company projects, so their code is not public.'
+    },
+    {
+        keywords: ['contact', 'email', 'hire', 'job', 'available', 'reach'],
+        answer: 'My target role is Junior Software Engineer or Graduate Trainee; Junior Software Engineer is my first choice. Junior Full Stack Developer is a fallback only, and I do not target Android roles. Contact me at mirzausamaikram@gmail.com, on LinkedIn at linkedin.com/in/usama-ikram-bb08991b0, or see my code at github.com/mirzausamaikram and my portfolio at portfolio-website-six-xi-50.vercel.app.'
+    },
+    {
         keywords: ['code', 'coding', 'programming language', 'languages does usama code', 'python', 'java'],
         answer: 'Usama codes primarily in Python and Java. His wider web and software tools include JavaScript, TypeScript, Swift, C#, HTML, CSS, PHP, React, FastAPI, Flask, Spring Boot, and SQL/MySQL.'
     },
